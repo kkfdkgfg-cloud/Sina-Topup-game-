@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SINA TOPUP — Gaming Store KH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #060b16;
+      --bg-card: #0d1628;
+      --bg-card-2: #121f38;
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --blue: #0ea5e9;
+      --blue-deep: #2563eb;
+      --cyan: #38bdf8;
+      --pink: #fb7185;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.12), transparent 45%),
+        var(--bg-main);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 11, 22, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+    .brand-title span { color: var(--cyan); }
+    .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1.1px;
+      margin-top: 2px;
+    }
+    .admin-btn {
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .admin-btn:hover { background: rgba(14, 165, 233, 0.24); }
+
+    /* Banner */
+    .banner-box {
+      margin: 14px 0 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(14, 165, 233, 0.14);
+      background: #071124;
+    }
+    .banner-box svg { display: block; width: 100%; height: auto; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .sec-bar {
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #38bdf8, #2563eb);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+    }
+    .sec-count {
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    /* Game Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .game-card {
+      background: linear-gradient(180deg, rgba(18, 31, 56, 0.85), rgba(11, 20, 38, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.18);
+    }
+    .game-thumb {
+      height: 112px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f294d, #1e3a8a);
+    }
+    .game-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .game-thumb-fallback {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .game-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(14, 165, 233, 0.9);
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .game-body {
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .game-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .game-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .game-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+    .arrow-chip {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Empty State */
+    .empty-card {
+      background: var(--bg-card);
+      border: 1px dashed rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+    }
+    .empty-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .empty-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* Search & Filters */
+    .search-box {
+      position: relative;
+      margin: 14px 0 12px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px 12px 40px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    /* TopUp Page */
+    .back-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .back-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .input-grid.two-col {
+      grid-template-columns: 1.35fr 1fr;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field-input {
+      width: 100%;
+      background: #081020;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field-input:focus { border-color: var(--cyan); }
+    .id-status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .id-status.show { display: flex; }
+    .id-status.checking { background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(14, 165, 233, 0.3); color: #bae6fd; }
+    .id-status.valid { background: rgba(34, 197, 94, 0.13); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; }
+    .id-status.invalid { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; }
+    .id-status.unknown { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; }
+
+    /* Pill Frosted Glass Package Cards */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pkg-pill-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.88));
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: 0.18s ease;
+      min-height: 62px;
+    }
+    .pkg-pill-card:hover {
+      border-color: rgba(14, 165, 233, 0.55);
+      transform: translateY(-1px);
+    }
+    .pkg-pill-card.selected {
+      border-color: #0ea5e9;
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.2), rgba(15, 23, 42, 0.94));
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.32), 0 0 20px rgba(14, 165, 233, 0.38);
+    }
+    .pkg-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0c2345, #1e3a8a);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde047;
+    }
+    .pkg-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .pkg-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pkg-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--pink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Floating Checkout Bar */
+    .checkout-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 74px;
+      width: calc(100% - 24px);
+      max-width: 536px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 8px 8px 8px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      z-index: 35;
+    }
+    .checkout-bar.show { display: flex; }
+    .checkout-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .pay-btn {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
+    }
+    .pay-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(6, 11, 22, 0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      z-index: 45;
+    }
+    .bottom-nav-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 10px 6px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-item.active { color: var(--cyan); }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 44px;
+      height: 3px;
+      border-radius: 0 0 6px 6px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* Orders List */
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    .order-code {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .st-completed { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .st-processing { background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .st-refunded { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    /* Modal / Admin Panel */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #081020;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 28px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s;
+    }
+    .btn-blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; }
+    .btn-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-ghost { background: rgba(30, 41, 59, 0.8); color: #e2e8f0; border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 11.5px; color: var(--muted); }
+    .stat-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #fff; margin-top: 4px; }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .admin-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      border-color: var(--cyan);
+      background: rgba(14, 165, 233, 0.16);
+      color: #fff;
+    }
+    .admin-tab.full { grid-column: span 2; }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+    .row-info { min-width: 0; flex: 1; }
+    .row-title { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .alert-box {
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .alert-ok { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; }
+    .alert-warn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; }
+    .alert-err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #0f172a;
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand" onclick="switchTab('home')">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SINA <span>TOPUP</span></div>
+          <div class="brand-sub">GAMING STORE KH</div>
+        </div>
+      </div>
+      <button class="admin-btn" onclick="openAdminModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+        Admin
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="banner-box">
+        <svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#050b18"/>
+              <stop offset="50%" stop-color="#091a36"/>
+              <stop offset="100%" stop-color="#040914"/>
+            </linearGradient>
+            <linearGradient id="boltG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc"/>
+              <stop offset="50%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="800" height="360" fill="url(#bgG)"/>
+          <g stroke="rgba(56,189,248,0.12)" stroke-width="1">
+            <path d="M0 180 Q 200 120 400 180 T 800 180" fill="none" stroke="rgba(14,165,233,0.45)" stroke-width="3"/>
+            <path d="M0 205 Q 200 250 400 195 T 800 205" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="2"/>
+          </g>
+          <path d="M430 35 L330 195 H400 L368 325 L485 162 H412 Z" fill="rgba(14,165,233,0.18)" stroke="url(#boltG)" stroke-width="4" filter="url(#glow)"/>
+          <!-- Floating Diamonds -->
+          <g filter="url(#glow)">
+            <polygon points="150,70 185,70 200,92 167,130 135,92" fill="#38bdf8" opacity="0.88"/>
+            <polygon points="635,62 675,62 692,88 655,130 618,88" fill="#0ea5e9" opacity="0.9"/>
+            <polygon points="118,242 148,242 160,260 133,290 106,260" fill="#38bdf8" opacity="0.82"/>
+            <polygon points="650,235 678,235 690,253 664,282 638,253" fill="#7dd3fc" opacity="0.85"/>
+          </g>
+          <text x="400" y="198" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="78" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.5" letter-spacing="4" filter="url(#glow)">SINA TOPUP</text>
+          <text x="400" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="16" fill="#bae6fd" letter-spacing="6">INSTANT GAME TOP-UP • 24/7</text>
+        </svg>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span> ហ្គេមពេញនិយម (Popular Games)</div>
+        <span class="sec-count" id="home-games-count">0 ហ្គេម</span>
+      </div>
+      <div id="home-games-container"></div>
+    </section>
+
+    <!-- ALL GAMES VIEW -->
+    <section id="view-games" class="view">
+      <div class="search-box">
+        <span class="search-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </span>
+        <input id="games-search-input" class="search-input" type="text" placeholder="ស្វែងរកឈ្មោះហ្គេម..." oninput="renderGamesPage()" />
+      </div>
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span> ហ្គេមទាំងអស់</div>
+        <span class="sec-count" id="all-games-count">0 ហ្គេម</span>
+      </div>
+      <div id="all-games-container"></div>
+    </section>
+
+    <!-- CHECK ORDER VIEW -->
+    <section id="view-orders" class="view">
+      <div class="step-card" style="margin-top:14px;">
+        <div class="step-title"><span class="step-num">✓</span> ពិនិត្យ និងបញ្ជាក់ការទិញ</div>
+        <div style="display:flex; gap:8px;">
+          <input id="order-search-input" class="field-input" type="text" placeholder="បញ្ចូល Order Code ឬ Player ID..." />
+          <button class="btn btn-blue" onclick="searchOrders()">ស្វែងរក</button>
+        </div>
+      </div>
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-bar"></span> ប្រវត្តិការបញ្ជាទិញថ្មីៗ</div>
+        <button class="btn btn-ghost btn-sm" onclick="loadOrders()">ផ្ទុកឡើងវិញ</button>
+      </div>
+      <div id="orders-list-container"></div>
+    </section>
+
+    <!-- GAME DETAIL / TOPUP VIEW -->
+    <section id="view-topup" class="view">
+      <div class="back-bar">
+        <button class="back-btn" onclick="switchTab('home')">← ត្រឡប់ក្រោយ</button>
+        <div id="topup-game-title" style="font-weight:700; font-size:16px;"></div>
+      </div>
+
+      <!-- Step 1: ID Check -->
+      <div class="step-card">
+        <div class="step-title"><span class="step-num">1</span> បញ្ចូលព័ត៌មានគណនីហ្គេម</div>
+        <div id="id-fields-grid" class="input-grid">
+          <div>
+            <label id="label-player-id" class="field-label">Player ID</label>
+            <input id="input-player-id" class="field-input" type="text" placeholder="បញ្ចូល Player ID..." oninput="scheduleAutoCheck()" />
+          </div>
+          <div id="wrap-server-id" style="display:none;">
+            <label id="label-server-id" class="field-label">Server / Zone ID</label>
+            <input id="input-server-id" class="field-input" type="text" placeholder="បញ្ចូល Zone ID..." oninput="scheduleAutoCheck()" />
+          </div>
+        </div>
+        <div id="id-check-status" class="id-status"></div>
+      </div>
+
+      <!-- Step 2: Packages -->
+      <div class="step-card" style="margin-bottom:84px;">
+        <div class="step-title"><span class="step-num">2</span> ជ្រើសរើសកញ្ចប់ពេជ្រ</div>
+        <div id="packages-grid" class="pkg-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Checkout Bar -->
+  <div id="checkout-bar" class="checkout-bar">
+    <div>
+      <div class="checkout-label">Secure online checkout</div>
+      <div id="checkout-selected-name" style="font-size:11px; color:var(--cyan);"></div>
+    </div>
+    <button id="pay-now-btn" class="pay-btn" onclick="submitOrder()">Pay $0.00</button>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button id="nav-home" class="nav-item active" onclick="switchTab('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
+        </svg>
+        ទំព័រដើម
+      </button>
+      <button id="nav-games" class="nav-item" onclick="switchTab('games')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>
+        </svg>
+        ហ្គេម
+      </button>
+      <button id="nav-orders" class="nav-item" onclick="switchTab('orders')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>
+        </svg>
+        បញ្ជាក់ការទិញ
+      </button>
+    </div>
+  </nav>
+
+  <!-- Order Receipt / Tracking Modal -->
+  <div id="order-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div style="font-weight:800; font-size:16px;">វិក្កយបត្រការបញ្ជាទិញ</div>
+        <button class="btn btn-red btn-sm" onclick="closeOrderModal()">បិទ</button>
+      </div>
+      <div id="order-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="admin-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div style="font-weight:800; font-size:16px;">Admin Panel — SINA TOPUP</div>
+          <div id="admin-db-badge" style="font-size:11.5px; color:var(--cyan); margin-top:2px;"></div>
+        </div>
+        <button class="btn btn-red btn-sm" onclick="closeAdminModal()">បិទ</button>
+      </div>
+
+      <!-- Admin Login Form -->
+      <div id="admin-login-box">
+        <div class="step-card">
+          <div class="step-title">ចូលប្រព័ន្ធគ្រប់គ្រង Admin</div>
+          <label class="field-label">ពាក្យសម្ងាត់ Admin (លំនាំដើម: admin123)</label>
+          <input id="admin-password-input" class="field-input" type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់..." onkeydown="if(event.key==='Enter') adminLogin()" />
+          <button class="btn btn-blue" style="width:100%; margin-top:12px;" onclick="adminLogin()">ចូល Admin Panel</button>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="admin-dashboard" style="display:none;">
+        <!-- Balance Card -->
+        <div class="step-card" style="background:linear-gradient(135deg, rgba(14,165,233,0.16), rgba(15,23,42,0.95));">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div class="stat-label">ទឹកប្រាក់ក្នុង Panel (Khmer TopUp)</div>
+              <div id="admin-balance-val" class="stat-val">—</div>
+              <div id="admin-balance-meta" style="font-size:11.5px; color:var(--muted); margin-top:3px;">ចុច «ពិនិត្យ» ដើម្បីទាញទឹកប្រាក់ពិត</div>
+            </div>
+            <button class="btn btn-blue btn-sm" onclick="checkRealBalance()">↻ ពិនិត្យ</button>
+          </div>
+        </div>
+
+        <div class="admin-stats">
+          <div class="stat-box">
+            <div class="stat-label">ហ្គេមក្នុងហាង</div>
+            <div id="admin-stat-games" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">ប្រាក់ចំណេញបច្ចុប្បន្ន</div>
+            <div id="admin-stat-profit" class="stat-val" style="color:#86efac;">+$0.10</div>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button id="atab-api" class="admin-tab active" onclick="switchAdminTab('api')">🔑 ភ្ជាប់ API</button>
+          <button id="atab-one" class="admin-tab" onclick="switchAdminTab('one')">＋ ទាញម្ដងមួយ</button>
+          <button id="atab-all" class="admin-tab" onclick="switchAdminTab('all')">⬇ ទាញទាំងអស់</button>
+          <button id="atab-games" class="admin-tab" onclick="switchAdminTab('games')">🎮 មើលហ្គេម</button>
+          <button id="atab-profit" class="admin-tab full" onclick="switchAdminTab('profit')">💲 ដាក់ប្រាក់ចំណេញ & រក្សាទុក Backup</button>
+        </div>
+
+        <!-- Tab 1: Connect API -->
+        <div id="apanel-api" class="step-card">
+          <div id="admin-db-notice"></div>
+          <label class="field-label">Khmer TopUp API Key</label>
+          <input id="admin-api-key-input" class="field-input" type="password" placeholder="បញ្ចូល API Key (ឧ. kt_xxxx...)" />
+          <div id="admin-masked-key" style="font-size:11.5px; color:var(--cyan); margin-top:6px;"></div>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-green" style="flex:1;" onclick="saveApiKeyAndCheck()">រក្សាទុក & ពិនិត្យទឹកប្រាក់</button>
+            <button class="btn btn-ghost" onclick="toggleApiKeyVis()">បង្ហាញ</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Import One by One -->
+        <div id="apanel-one" class="step-card" style="display:none;">
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-blue" style="flex:1;" onclick="fetchRemoteGamesList()">↻ ទាញបញ្ជីហ្គេមពី API</button>
+          </div>
+          <input id="remote-search" class="field-input" type="text" placeholder="ស្វែងរកហ្គេមក្នុងបញ្ជី API..." style="margin-bottom:10px;" oninput="renderRemoteGames()" />
+          <div id="remote-games-list" style="max-height:320px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- Tab 3: Import All -->
+        <div id="apanel-all" class="step-card" style="display:none;">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px; line-height:1.6;">
+            ទាញយកហ្គេម និងកញ្ចប់ពេជ្រទាំងអស់ពី Khmer TopUp API ចូលក្នុង Database តែម្តង ដោយរក្សាទុកឈ្មោះដែលអ្នកបានកែសម្រួល។
+          </p>
+          <button class="btn btn-green" style="width:100%;" onclick="importAllGames()">⬇ ទាញហ្គេមទាំងអស់ចូលហាងឥឡូវនេះ</button>
+        </div>
+
+        <!-- Tab 4: Manage Store Games -->
+        <div id="apanel-games" class="step-card" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:700;">ហ្គេមដែលកំពុងដាក់លក់</span>
+            <button class="btn btn-red btn-sm" onclick="deleteAllGames()">លុបទាំងអស់</button>
+          </div>
+          <div id="admin-store-games-list" style="max-height:330px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- Tab 5: Profit & Backup -->
+        <div id="apanel-profit" class="step-card" style="display:none;">
+          <label class="field-label">ប្រភេទប្រាក់ចំណេញ</label>
+          <select id="admin-profit-type" class="field-input" style="margin-bottom:10px;" onchange="updateProfitPreview()">
+            <option value="fixed">បូកទឹកប្រាក់ថេរ ($)</option>
+            <option value="percent">បូកជាភាគរយ (%)</option>
+          </select>
+          <label class="field-label">ចំនួនប្រាក់ចំណេញ</label>
+          <input id="admin-profit-value" class="field-input" type="number" step="0.01" min="0" value="0.10" oninput="updateProfitPreview()" />
+          <div id="profit-preview" style="font-size:12px; color:#86efac; margin:8px 0 12px;"></div>
+          <button class="btn btn-blue" style="width:100%; margin-bottom:16px;" onclick="saveProfitSettings()">រក្សាទុកប្រាក់ចំណេញ</button>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+          <div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">បម្រុងទុកទិន្នន័យ (Backup & Restore)</div>
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <button class="btn btn-green btn-sm" style="flex:1;" onclick="exportBackup()">⬇ ទាញ Backup (.json)</button>
+            <label class="btn btn-ghost btn-sm" style="flex:1; cursor:pointer;">
+              ⬆ ស្ដារទិន្នន័យ (.json)
+              <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+            </label>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+          <label class="field-label">ប្តូរពាក្យសម្ងាត់ Admin ថ្មី</label>
+          <div style="display:flex; gap:8px;">
+            <input id="admin-new-pass" class="field-input" type="password" placeholder="ពាក្យសម្ងាត់ថ្មី (យ៉ាងតិច ៤ តួ)..." />
+            <button class="btn btn-ghost btn-sm" onclick="changeAdminPassword()">ប្តូរ</button>
+          </div>
+          <button class="btn btn-red" style="width:100%; margin-top:12px;" onclick="adminLogout()">ចាកចេញពី Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STATE = {
+      games: [],
+      remoteGames: [],
+      adminGames: [],
+      currentGame: null,
+      selectedPkg: null,
+      checkResult: null,
+      checkTimer: null,
+      pollTimer: null,
+      adminToken: localStorage.getItem('sina_admin_token') || '',
+      adminConfig: null,
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+      if (url.startsWith('/api/admin/') && STATE.adminToken) {
+        headers['X-Admin-Token'] = STATE.adminToken;
+      }
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (res.status === 401 && url.startsWith('/api/admin/') && url !== '/api/admin/login') {
+          STATE.adminToken = '';
+          localStorage.removeItem('sina_admin_token');
+          showAdminLoginState();
+        }
+        throw new Error(data.detail || data.message || ('HTTP ' + res.status));
+      }
+      return data;
+    }
+
+    // ============================================================
+    // Navigation & Storefront Rendering
+    // ============================================================
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('checkout-bar').classList.remove('show');
+
+      if (tab === 'home') {
+        document.getElementById('view-home').classList.add('active');
+        document.getElementById('nav-home').classList.add('active');
+      } else if (tab === 'games') {
+        document.getElementById('view-games').classList.add('active');
+        document.getElementById('nav-games').classList.add('active');
+        renderGamesPage();
+      } else if (tab === 'orders') {
+        document.getElementById('view-orders').classList.add('active');
+        document.getElementById('nav-orders').classList.add('active');
+        loadOrders();
+      } else if (tab === 'topup') {
+        document.getElementById('view-topup').classList.add('active');
+        document.getElementById('nav-games').classList.add('active');
+        if (STATE.selectedPkg) document.getElementById('checkout-bar').classList.add('show');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function gameCardHtml(g) {
+      const thumb = g.image
+        ? `<img src="${esc(g.image)}" alt="${esc(g.name)}" onerror="this.remove()" />`
+        : `<div class="game-thumb-fallback">${esc((g.name || 'G').slice(0, 2).toUpperCase())}</div>`;
+      const minPrice = g.packages && g.packages.length
+        ? Math.min(...g.packages.map(p => Number(p.price || 0))).toFixed(2)
+        : '0.00';
+      return `
+        <div class="game-card" onclick="openGame('${esc(g.slug)}')">
+          <div class="game-thumb">
+            ${thumb}
+            <span class="game-badge">INSTANT</span>
+          </div>
+          <div class="game-body">
+            <div class="game-name">${esc(g.name)}</div>
+            <div class="game-meta">${g.packages.length} កញ្ចប់ • ចាប់ពី $${minPrice}</div>
+            <div class="game-footer">
+              <span>បញ្ចូលឥឡូវ</span>
+              <span class="arrow-chip">›</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadStoreGames() {
+      try {
+        const data = await apiFetch('/api/store/games');
+        STATE.games = data.games || [];
+      } catch (e) {
+        STATE.games = [];
+      }
+      renderHomeGames();
+      renderGamesPage();
+    }
+
+    function renderHomeGames() {
+      document.getElementById('home-games-count').textContent = `${STATE.games.length} ហ្គេម`;
+      const el = document.getElementById('home-games-container');
+      if (!STATE.games.length) {
+        el.innerHTML = `
+          <div class="empty-card">
+            <h3>មិនទាន់មានហ្គេមក្នុងហាងនៅឡើយទេ</h3>
+            <p>សូមចុចប៊ូតុង <b>Admin</b> ខាងលើ ដើម្បីភ្ជាប់ API Key និងទាញយកហ្គេមចូលហាង។</p>
+          </div>`;
+        return;
+      }
+      el.innerHTML = `<div class="games-grid">${STATE.games.map(gameCardHtml).join('')}</div>`;
+    }
+
+    function renderGamesPage() {
+      const q = (document.getElementById('games-search-input')?.value || '').trim().toLowerCase();
+      const filtered = STATE.games.filter(g => g.name.toLowerCase().includes(q) || g.slug.toLowerCase().includes(q));
+      document.getElementById('all-games-count').textContent = `${filtered.length} ហ្គេម`;
+      const el = document.getElementById('all-games-container');
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-card"><p>រកមិនឃើញហ្គេមទេ</p></div>`;
+        return;
+      }
+      el.innerHTML = `<div class="games-grid">${filtered.map(gameCardHtml).join('')}</div>`;
+    }
+
+    // ============================================================
+    // TopUp Page + Automatic ID Check + Pill Packages
+    // ============================================================
+    function getPkgIconHtml(name) {
+      const lower = String(name || '').toLowerCase();
+      const lv = lower.match(/lv\.?\s*(\d+)|level\s*(\d+)/);
+      if (lv) return `Lv.${lv[1] || lv[2]}`;
+      if (lower.includes('week') || lower.includes('month') || lower.includes('pass')) return '★';
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3h12l4 6-10 12L2 9l4-6z" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.3"/></svg>`;
+    }
+
+    function openGame(slug) {
+      const game = STATE.games.find(g => g.slug === slug);
+      if (!game) return;
+      STATE.currentGame = game;
+      STATE.selectedPkg = game.packages[0] || null;
+      STATE.checkResult = null;
+
+      document.getElementById('topup-game-title').textContent = game.name;
+      document.getElementById('label-player-id').textContent = game.id_label || 'Player ID';
+      document.getElementById('input-player-id').value = '';
+      document.getElementById('input-server-id').value = '';
+
+      const grid = document.getElementById('id-fields-grid');
+      const wrapServer = document.getElementById('wrap-server-id');
+      if (game.server_label) {
+        document.getElementById('label-server-id').textContent = game.server_label;
+        wrapServer.style.display = 'block';
+        grid.classList.add('two-col');
+      } else {
+        wrapServer.style.display = 'none';
+        grid.classList.remove('two-col');
+      }
+
+      const stEl = document.getElementById('id-check-status');
+      stEl.className = 'id-status';
+      stEl.innerHTML = '';
+
+      renderPackages();
+      updateCheckoutBar();
+      switchTab('topup');
+    }
+
+    function renderPackages() {
+      const g = STATE.currentGame;
+      const el = document.getElementById('packages-grid');
+      if (!g || !g.packages.length) {
+        el.innerHTML = `<div style="grid-column:span 2; color:var(--muted); text-align:center;">គ្មានកញ្ចប់ពេជ្រទេ</div>`;
+        return;
+      }
+      el.innerHTML = g.packages.map(p => {
+        const isSel = STATE.selectedPkg && STATE.selectedPkg.package_id === p.package_id;
+        return `
+          <div class="pkg-pill-card ${isSel ? 'selected' : ''}" onclick="selectPkg(${Number(p.package_id)})">
+            <div class="pkg-icon">${getPkgIconHtml(p.name)}</div>
+            <div class="pkg-info">
+              <div class="pkg-name">${esc(p.name)}</div>
+            </div>
+            <div class="pkg-price">$${Number(p.price).toFixed(2)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPkg(pkgId) {
+      if (!STATE.currentGame) return;
+      STATE.selectedPkg = STATE.currentGame.packages.find(p => Number(p.package_id) === Number(pkgId)) || null;
+      renderPackages();
+      updateCheckoutBar();
+    }
+
+    function updateCheckoutBar() {
+      const bar = document.getElementById('checkout-bar');
+      const btn = document.getElementById('pay-now-btn');
+      const nameEl = document.getElementById('checkout-selected-name');
+      if (!STATE.selectedPkg) {
+        bar.classList.remove('show');
+        return;
+      }
+      bar.classList.add('show');
+      nameEl.textContent = STATE.selectedPkg.name;
+      btn.textContent = `Pay $${Number(STATE.selectedPkg.price).toFixed(2)}`;
+      btn.disabled = STATE.checkResult && STATE.checkResult.result === 'invalid';
+    }
+
+    function scheduleAutoCheck() {
+      clearTimeout(STATE.checkTimer);
+      STATE.checkResult = null;
+      updateCheckoutBar();
+      const pid = document.getElementById('input-player-id').value.trim();
+      const sid = document.getElementById('input-server-id').value.trim();
+      const needServer = Boolean(STATE.currentGame && STATE.currentGame.server_label);
+      const stEl = document.getElementById('id-check-status');
+
+      if (!pid || (needServer && !sid)) {
+        stEl.className = 'id-status';
+        return;
+      }
+      stEl.className = 'id-status show checking';
+      stEl.innerHTML = `<span>⏳ កំពុងពិនិត្យឈ្មោះគណនីស្វ័យប្រវត្តិ...</span>`;
+      STATE.checkTimer = setTimeout(runAutoCheck, 650);
+    }
+
+    async function runAutoCheck() {
+      if (!STATE.currentGame) return;
+      const pid = document.getElementById('input-player-id').value.trim();
+      const sid = document.getElementById('input-server-id').value.trim();
+      const stEl = document.getElementById('id-check-status');
+      if (!pid) return;
+
+      try {
+        const qs = new URLSearchParams({ slug: STATE.currentGame.slug, player_id: pid, server_id: sid });
+        const data = await apiFetch('/api/store/check?' + qs.toString());
+        STATE.checkResult = data;
+        if (data.result === 'valid') {
+          const nick = data.nickname ? `ឈ្មោះគណនី៖ <b>${esc(data.nickname)}</b>` : 'គណនីត្រឹមត្រូវ (Valid)';
+          stEl.className = 'id-status show valid';
+          stEl.innerHTML = `<span>✔ ${nick}</span>`;
+        } else if (data.result === 'invalid') {
+          stEl.className = 'id-status show invalid';
+          stEl.innerHTML = `<span>✖ រកមិនឃើញគណនីហ្គេមនេះទេ សូមពិនិត្យ ID ម្តងទៀត</span>`;
+        } else if (data.result === 'incomplete') {
+          stEl.className = 'id-status show unknown';
+          stEl.innerHTML = `<span>⚠ សូមបញ្ចូលព័ត៌មាន ID / Server ឲ្យគ្រប់គ្រាន់</span>`;
+        } else {
+          stEl.className = 'id-status show unknown';
+          stEl.innerHTML = `<span>ℹ ហ្គេមនេះមិនគាំទ្រពិនិត្យឈ្មោះទេ — អាចបន្តទិញបាន</span>`;
+        }
+      } catch (e) {
+        stEl.className = 'id-status show invalid';
+        stEl.innerHTML = `<span>⚠ ${esc(e.message)}</span>`;
+      }
+      updateCheckoutBar();
+    }
+
+    async function submitOrder() {
+      if (!STATE.currentGame || !STATE.selectedPkg) return;
+      const pid = document.getElementById('input-player-id').value.trim();
+      const sid = document.getElementById('input-server-id').value.trim();
+      if (!pid) return showToast('សូមបញ្ចូល Player ID ជាមុនសិន');
+      if (STATE.currentGame.server_label && !sid) return showToast('សូមបញ្ចូល ' + STATE.currentGame.server_label);
+      if (STATE.checkResult && STATE.checkResult.result === 'invalid') return showToast('គណនីហ្គេមមិនត្រឹមត្រូវទេ');
+
+      const btn = document.getElementById('pay-now-btn');
+      btn.disabled = true;
+      btn.textContent = 'កំពុងបញ្ជូន...';
+
+      try {
+        const order = await apiFetch('/api/store/order', {
+          method: 'POST',
+          body: JSON.stringify({
+            game_slug: STATE.currentGame.slug,
+            package_id: Number(STATE.selectedPkg.package_id),
+            player_id: pid,
+            server_id: sid,
+            nickname: (STATE.checkResult && STATE.checkResult.nickname) || '',
+          }),
+        });
+        showToast('បញ្ជាទិញបានជោគជ័យ!');
+        openOrderModal(order);
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        updateCheckoutBar();
+      }
+    }
+
+    // ============================================================
+    // Order Tracking Modal & Orders List
+    // ============================================================
+    function statusBadge(st) {
+      const s = String(st || 'processing').toLowerCase();
+      const cls = s === 'completed' ? 'st-completed' : (s === 'refunded' ? 'st-refunded' : 'st-processing');
+      return `<span class="status-pill ${cls}">${esc(s)}</span>`;
+    }
+
+    function openOrderModal(order) {
+      renderOrderModal(order);
+      document.getElementById('order-modal').classList.add('open');
+      clearInterval(STATE.pollTimer);
+      if (order.status === 'processing') {
+        STATE.pollTimer = setInterval(async () => {
+          try {
+            const updated = await apiFetch('/api/store/order/' + encodeURIComponent(order.order_code));
+            renderOrderModal(updated);
+            if (updated.status !== 'processing') clearInterval(STATE.pollTimer);
+          } catch (_) {}
+        }, 4000);
+      }
+    }
+
+    function renderOrderModal(o) {
+      document.getElementById('order-modal-body').innerHTML = `
+        <div class="step-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="order-code">${esc(o.order_code)}</span>
+            ${statusBadge(o.status)}
+          </div>
+          <div style="font-size:13.5px; line-height:2;">
+            <div>ហ្គេម៖ <b>${esc(o.game)}</b></div>
+            <div>កញ្ចប់៖ <b>${esc(o.package)}</b></div>
+            <div>Player ID៖ <b>${esc(o.player_id)}${o.server_id ? ' (' + esc(o.server_id) + ')' : ''}</b></div>
+            ${o.nickname ? `<div>ឈ្មោះគណនី៖ <b>${esc(o.nickname)}</b></div>` : ''}
+            <div>តម្លៃសរុប៖ <b style="color:var(--pink);">$${Number(o.price || 0).toFixed(2)}</b></div>
+          </div>
+          <button class="btn btn-blue" style="width:100%; margin-top:12px;" onclick="refreshSingleOrder('${esc(o.order_code)}')">↻ ពិនិត្យស្ថានភាពឥឡូវ</button>
+        </div>`;
+    }
+
+    async function refreshSingleOrder(code) {
+      try {
+        const updated = await apiFetch('/api/store/order/' + encodeURIComponent(code));
+        renderOrderModal(updated);
+        showToast('ស្ថានភាព៖ ' + updated.status);
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    function closeOrderModal() {
+      clearInterval(STATE.pollTimer);
+      document.getElementById('order-modal').classList.remove('open');
+    }
+
+    async function loadOrders(query = '') {
+      const el = document.getElementById('orders-list-container');
+      try {
+        const qs = query ? ('?q=' + encodeURIComponent(query)) : '';
+        const data = await apiFetch('/api/store/orders' + qs);
+        const list = data.orders || [];
+        if (!list.length) {
+          el.innerHTML = `<div class="empty-card"><p>មិនទាន់មានវិក្កយបត្រនៅឡើយទេ</p></div>`;
+          return;
+        }
+        el.innerHTML = list.map(o => `
+          <div class="order-card" onclick='openOrderModal(${JSON.stringify(o).replace(/'/g, "&#39;")})' style="cursor:pointer;">
+            <div class="order-top">
+              <span class="order-code">${esc(o.order_code)}</span>
+              ${statusBadge(o.status)}
+            </div>
+            <div style="font-size:13px; font-weight:700;">${esc(o.game)} — ${esc(o.package)}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px; display:flex; justify-content:space-between;">
+              <span>ID: ${esc(o.player_id)}${o.server_id ? ' (' + esc(o.server_id) + ')' : ''}</span>
+              <span style="color:var(--pink); font-weight:700;">$${Number(o.price || 0).toFixed(2)}</span>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        el.innerHTML = `<div class="empty-card"><p>${esc(e.message)}</p></div>`;
+      }
+    }
+
+    async function searchOrders() {
+      const q = document.getElementById('order-search-input').value.trim();
+      if (!q) return loadOrders();
+      await loadOrders(q);
+      if (q.toUpperCase().startsWith('KT-') || q.toUpperCase().startsWith('SINA-')) {
+        try {
+          const single = await apiFetch('/api/store/order/' + encodeURIComponent(q));
+          openOrderModal(single);
+        } catch (_) {}
+      }
+    }
+
+    // ============================================================
+    // Admin Panel Functions
+    // ============================================================
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.add('open');
+      if (STATE.adminToken) {
+        loadAdminDashboard();
+      } else {
+        showAdminLoginState();
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.remove('open');
+    }
+
+    function showAdminLoginState() {
+      document.getElementById('admin-login-box').style.display = 'block';
+      document.getElementById('admin-dashboard').style.display = 'none';
+      document.getElementById('admin-db-badge').textContent = '';
+    }
+
+    async function adminLogin() {
+      const pw = document.getElementById('admin-password-input').value.trim();
+      if (!pw) return showToast('សូមបញ្ចូលពាក្យសម្ងាត់');
+      try {
+        const res = await apiFetch('/api/admin/login', {
+          method: 'POST',
+          body: JSON.stringify({ password: pw }),
+        });
+        STATE.adminToken = res.token;
+        localStorage.setItem('sina_admin_token', res.token);
+        document.getElementById('admin-password-input').value = '';
+        await loadAdminDashboard();
+        showToast('ចូល Admin Panel ជោគជ័យ!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    function adminLogout() {
+      STATE.adminToken = '';
+      localStorage.removeItem('sina_admin_token');
+      showAdminLoginState();
+      showToast('បានចាកចេញពី Admin');
+    }
+
+    async function loadAdminDashboard() {
+      try {
+        const cfg = await apiFetch('/api/admin/config');
+        STATE.adminConfig = cfg;
+        document.getElementById('admin-login-box').style.display = 'none';
+        document.getElementById('admin-dashboard').style.display = 'block';
+
+        document.getElementById('admin-db-badge').textContent = cfg.persistent
+          ? '● PostgreSQL (រក្សាទិន្នន័យអចិន្ត្រៃយ៍)'
+          : '● SQLite Database (Local File)';
+
+        document.getElementById('admin-db-notice').innerHTML = cfg.persistent
+          ? `<div class="alert-box alert-ok">✔ កំពុងភ្ជាប់ PostgreSQL — ទិន្នន័យហ្គេម API Key និងវិក្កយបត្រនឹងមិនបាត់បង់ឡើយទោះ Server Restart!</div>`
+          : `<div class="alert-box alert-warn">⚠ កំពុងប្រើ SQLite ក្នុង Server។ បើប្រើ Render Free Tier សូមភ្ជាប់ <b>DATABASE_URL (PostgreSQL ឥតគិតថ្លៃ)</b> ដើម្បីកុំឲ្យបាត់ទិន្នន័យពេល Server Restart។</div>`;
+
+        document.getElementById('admin-stat-games').textContent = cfg.games_count;
+        document.getElementById('admin-stat-profit').textContent =
+          cfg.profit_type === 'percent' ? `+${cfg.profit_value}%` : `+$${Number(cfg.profit_value).toFixed(2)}`;
+        document.getElementById('admin-masked-key').textContent = cfg.has_api_key
+          ? `API Key ដែលបានភ្ជាប់៖ ${cfg.masked_api_key}`
+          : 'មិនទាន់បានភ្ជាប់ API Key ទេ';
+
+        document.getElementById('admin-profit-type').value = cfg.profit_type;
+        document.getElementById('admin-profit-value').value = cfg.profit_value;
+        updateProfitPreview();
+
+        if (cfg.has_api_key) checkRealBalance();
+      } catch (e) {
+        showAdminLoginState();
+      }
+    }
+
+    function switchAdminTab(tab) {
+      ['api', 'one', 'all', 'games', 'profit'].forEach(t => {
+        document.getElementById('atab-' + t).classList.toggle('active', t === tab);
+        document.getElementById('apanel-' + t).style.display = t === tab ? 'block' : 'none';
+      });
+      if (tab === 'games') loadAdminStoreGames();
+    }
+
+    function toggleApiKeyVis() {
+      const inp = document.getElementById('admin-api-key-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function saveApiKeyAndCheck() {
+      const key = document.getElementById('admin-api-key-input').value.trim();
+      if (key) {
+        try {
+          await apiFetch('/api/admin/config', {
+            method: 'POST',
+            body: JSON.stringify({ api_key: key }),
+          });
+          document.getElementById('admin-api-key-input').value = '';
+          await loadAdminDashboard();
+          showToast('បានរក្សាទុក API Key ក្នុង Database!');
+        } catch (e) {
+          return showToast(e.message);
+        }
+      } else {
+        await checkRealBalance();
+      }
+    }
+
+    async function checkRealBalance() {
+      const valEl = document.getElementById('admin-balance-val');
+      const metaEl = document.getElementById('admin-balance-meta');
+      metaEl.textContent = 'កំពុងទាញទឹកប្រាក់ពិតពី Khmer TopUp...';
+      try {
+        const me = await apiFetch('/api/admin/me');
+        valEl.textContent = `$${Number(me.balance || 0).toFixed(2)} ${me.currency || 'USD'}`;
+        metaEl.textContent = `គណនី៖ ${me.username || '-'} • ឋានៈ៖ ${me.role || 'reseller'}`;
+      } catch (e) {
+        valEl.textContent = '—';
+        metaEl.textContent = '⚠ ' + e.message;
+      }
+    }
+
+    async function fetchRemoteGamesList() {
+      const el = document.getElementById('remote-games-list');
+      el.innerHTML = `<div style="text-align:center; padding:16px; color:var(--cyan);">⏳ កំពុងទាញបញ្ជីហ្គេមពី API...</div>`;
+      try {
+        const data = await apiFetch('/api/admin/remote-games');
+        STATE.remoteGames = data.games || [];
+        renderRemoteGames();
+        showToast(`ទាញបាន ${STATE.remoteGames.length} ហ្គេមពី API`);
+      } catch (e) {
+        el.innerHTML = `<div class="alert-box alert-err">${esc(e.message)}</div>`;
+      }
+    }
+
+    function renderRemoteGames() {
+      const el = document.getElementById('remote-games-list');
+      const q = (document.getElementById('remote-search')?.value || '').trim().toLowerCase();
+      const list = STATE.remoteGames.filter(g =>
+        String(g.name || '').toLowerCase().includes(q) || String(g.slug || '').toLowerCase().includes(q)
+      );
+      if (!list.length) {
+        el.innerHTML = `<div style="text-align:center; padding:14px; color:var(--muted);">ចុច «ទាញបញ្ជីហ្គេមពី API» ដើម្បីមើលហ្គេម</div>`;
+        return;
+      }
+      el.innerHTML = list.map(g => `
+        <div class="row-item">
+          <div class="row-info">
+            <div class="row-title">${esc(g.name)}</div>
+            <div class="row-sub">${esc(g.slug)} • ${(g.packages || []).length} កញ្ចប់</div>
+          </div>
+          <button class="btn ${g.imported ? 'btn-ghost' : 'btn-green'} btn-sm" onclick="importOneGame('${esc(g.slug)}')">
+            ${g.imported ? '↻ អាប់ដេត' : '＋ បញ្ចូល'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function importOneGame(slug) {
+      const g = STATE.remoteGames.find(x => x.slug === slug);
+      try {
+        await apiFetch('/api/admin/games/import-one', {
+          method: 'POST',
+          body: JSON.stringify({ slug, game: g }),
+        });
+        if (g) g.imported = true;
+        renderRemoteGames();
+        await loadStoreGames();
+        await loadAdminDashboard();
+        showToast('បានបញ្ចូលហ្គេម ' + (g ? g.name : slug));
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function importAllGames() {
+      try {
+        showToast('កំពុងទាញហ្គេមទាំងអស់...');
+        const res = await apiFetch('/api/admin/games/import-all', { method: 'POST' });
+        await loadStoreGames();
+        await loadAdminDashboard();
+        showToast(`ទាញបញ្ចូលជោគជ័យ ${res.count} ហ្គេម!`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function loadAdminStoreGames() {
+      const el = document.getElementById('admin-store-games-list');
+      try {
+        const data = await apiFetch('/api/admin/games');
+        STATE.adminGames = data.games || [];
+        if (!STATE.adminGames.length) {
+          el.innerHTML = `<div style="text-align:center; padding:14px; color:var(--muted);">មិនទាន់មានហ្គេមក្នុងហាងទេ</div>`;
+          return;
+        }
+        el.innerHTML = STATE.adminGames.map(g => {
+          const sample = g.packages[0];
+          const priceInfo = sample ? `ដើម $${Number(sample.cost_price).toFixed(2)} → លក់ $${Number(sample.price).toFixed(2)}` : '';
+          return `
+            <div class="row-item">
+              <div class="row-info">
+                <div class="row-title">${esc(g.name)}</div>
+                <div class="row-sub">${g.packages.length} កញ្ចប់ ${priceInfo ? '• ' + priceInfo : ''}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-ghost btn-sm" onclick="renameGame('${esc(g.slug)}', '${esc(g.name)}')">កែ</button>
+                <button class="btn btn-red btn-sm" onclick="deleteOneGame('${esc(g.slug)}')">លុប</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        el.innerHTML = `<div class="alert-box alert-err">${esc(e.message)}</div>`;
+      }
+    }
+
+    async function renameGame(slug, currentName) {
+      const next = prompt('ប្តូរឈ្មោះហ្គេមថ្មី៖', currentName);
+      if (next === null) return;
+      try {
+        await apiFetch('/api/admin/games/' + encodeURIComponent(slug), {
+          method: 'PUT',
+          body: JSON.stringify({ custom_name: next.trim() }),
+        });
+        await loadAdminStoreGames();
+        await loadStoreGames();
+        showToast('បានប្តូរឈ្មោះហ្គេម!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function deleteOneGame(slug) {
+      if (!confirm('លុបហ្គេមនេះចេញពីហាង?')) return;
+      try {
+        await apiFetch('/api/admin/games/' + encodeURIComponent(slug), { method: 'DELETE' });
+        await loadAdminStoreGames();
+        await loadStoreGames();
+        await loadAdminDashboard();
+        showToast('បានលុបហ្គេម!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function deleteAllGames() {
+      if (!confirm('លុបហ្គេមទាំងអស់ចេញពីហាង?')) return;
+      try {
+        await apiFetch('/api/admin/games', { method: 'DELETE' });
+        await loadAdminStoreGames();
+        await loadStoreGames();
+        await loadAdminDashboard();
+        showToast('បានលុបហ្គេមទាំងអស់!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    function updateProfitPreview() {
+      const t = document.getElementById('admin-profit-type').value;
+      const v = parseFloat(document.getElementById('admin-profit-value').value) || 0;
+      const sampleCost = 1.00;
+      const sell = t === 'percent' ? sampleCost + (sampleCost * v / 100) : sampleCost + v;
+      document.getElementById('profit-preview').textContent =
+        `ឧទាហរណ៍៖ តម្លៃដើម API $1.00 → តម្លៃលក់លើវេបសាយ $${sell.toFixed(2)}`;
+    }
+
+    async function saveProfitSettings() {
+      const t = document.getElementById('admin-profit-type').value;
+      const v = parseFloat(document.getElementById('admin-profit-value').value) || 0;
+      try {
+        await apiFetch('/api/admin/config', {
+          method: 'POST',
+          body: JSON.stringify({ profit_type: t, profit_value: v }),
+        });
+        await loadStoreGames();
+        await loadAdminDashboard();
+        showToast('បានរក្សាទុកប្រាក់ចំណេញ!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function changeAdminPassword() {
+      const pw = document.getElementById('admin-new-pass').value.trim();
+      if (pw.length < 4) return showToast('ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៤ តួអក្សរ');
+      try {
+        await apiFetch('/api/admin/config', {
+          method: 'POST',
+          body: JSON.stringify({ new_password: pw }),
+        });
+        document.getElementById('admin-new-pass').value = '';
+        showToast('បានប្តូរពាក្យសម្ងាត់ Admin ថ្មី!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function exportBackup() {
+      try {
+        const data = await apiFetch('/api/admin/backup');
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sina_topup_backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('បានទាញយកឯកសារ Backup!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function importBackup(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const json = JSON.parse(text);
+        await apiFetch('/api/admin/restore', {
+          method: 'POST',
+          body: JSON.stringify(json),
+        });
+        await loadStoreGames();
+        await loadAdminDashboard();
+        showToast('បានស្ដារទិន្នន័យ Backup ជោគជ័យ!');
+      } catch (e) {
+        showToast('ឯកសារ Backup មិនត្រឹមត្រូវ៖ ' + e.message);
+      } finally {
+        ev.target.value = '';
+      }
+    }
+
+    // Init
+    loadStoreGames();
+  </script>
+</body>
+</html>
